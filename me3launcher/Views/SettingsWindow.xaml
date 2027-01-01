@@ -1,0 +1,68 @@
+﻿<Window x:Class="me3launcher.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:svc="clr-namespace:Me3Launcher.Services"
+        Title="{Binding [SettingsWindowTitle], Source={x:Static svc:LocalizationService.Instance}}" Height="540" Width="640"
+        WindowStartupLocation="CenterOwner" Background="#1E1E1E" Foreground="White"
+        AllowDrop="True" Drop="Window_Drop">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Row 0: 言語切り替え設定 -->
+        <Border Grid.Row="0" Background="#252526" Padding="12" CornerRadius="6" Margin="0,0,0,10">
+            <DockPanel>
+                <TextBlock Text="{Binding [LabelLanguage], Source={x:Static svc:LocalizationService.Instance}}"
+                           VerticalAlignment="Center" Foreground="#CCCCCC" FontWeight="SemiBold" Margin="0,0,12,0"/>
+                <ComboBox ItemsSource="{Binding AvailableLanguages}" SelectedItem="{Binding SelectedLanguage}"
+                          DisplayMemberPath="DisplayName" Width="220" HorizontalAlignment="Left" Padding="6,4"/>
+            </DockPanel>
+        </Border>
+
+        <!-- Row 1: me3 実行ファイル設定 -->
+        <Border Grid.Row="1" Background="#252526" Padding="12" CornerRadius="6" Margin="0,0,0,12">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Content="{Binding [BtnSelectMe3], Source={x:Static svc:LocalizationService.Instance}}" Click="SelectMe3_Click" Padding="10,4" Margin="8,0,0,0"/>
+                <StackPanel>
+                    <TextBlock Text="{Binding [LabelCurrentMe3Path], Source={x:Static svc:LocalizationService.Instance}}" Foreground="#CCCCCC" FontSize="11"/>
+                    <TextBlock Text="{Binding Me3PathText}" Foreground="#4EC9B0" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Row 2: 共通 Mod プール管理 -->
+        <DockPanel Grid.Row="2">
+            <StackPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                <TextBlock Text="{Binding [LabelSharedModsTitle], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" FontSize="13"/>
+                <TextBlock Text="{Binding [LabelSharedModsDesc], Source={x:Static svc:LocalizationService.Instance}}"
+                           Foreground="#AAAAAA" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,0"/>
+            </StackPanel>
+
+            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
+                <Button Content="{Binding [BtnRegisterFolder], Source={x:Static svc:LocalizationService.Instance}}" Click="AddSharedFolder_Click" Padding="10,5" Margin="0,0,8,0"/>
+                <Button Content="{Binding [BtnRegisterDll], Source={x:Static svc:LocalizationService.Instance}}" Click="AddSharedDll_Click" Padding="10,5" Margin="0,0,8,0"/>
+                <Button Content="{Binding [BtnRemoveSharedMod], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding RemoveSelectedSharedModCommand}" Padding="10,5" Background="#8B2635" Foreground="White"/>
+            </StackPanel>
+
+            <ListBox ItemsSource="{Binding SharedMods}" SelectedItem="{Binding SelectedSharedMod}"
+                     Background="#252526" Foreground="White" BorderBrush="#3F3F46">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Margin="4">
+                            <Border Background="#2D5A4C" CornerRadius="3" Padding="5,1" Margin="0,0,8,0">
+                                <TextBlock Text="{Binding Type}" FontSize="10" Foreground="#9CDCFE"/>
+                            </Border>
+                            <TextBlock Text="{Binding Name}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+
+        <Button Grid.Row="3" Content="{Binding [BtnClose], Source={x:Static svc:LocalizationService.Instance}}" IsCancel="True" HorizontalAlignment="Right" Padding="18,6" Margin="0,12,0,0"/>
+    </Grid>
+</Window>
