@@ -98,13 +98,35 @@ public class InstanceManager
     {
         var targetFolderId = GenerateUniqueFolderId(instance.Name, instance.Id);
 
+        // 既存フォルダがあり、フォルダ名が変わる場合のみリネーム
         if (!string.IsNullOrEmpty(instance.Id) &&
-            !instance.Id.Equals(targetFolderId, StringComparison.OrdinalIgnoreCase))
+            !instance.Id.Equals(targetFolderId, StringComparison.Ordinal))
         {
             var oldDir = GetInstanceDirectory(instance.Id);
             var newDir = GetInstanceDirectory(targetFolderId);
-            if (Directory.Exists(oldDir) && !Directory.Exists(newDir))
-                Directory.Move(oldDir, newDir);
+
+            if (Directory.Exists(oldDir))
+            {
+                try
+                {
+                    // 大文字・小文字のみの変更（例: test -> Test）に対応するため一時フォルダを経由
+                    if (oldDir.Equals(newDir, StringComparison.OrdinalIgnoreCase))
+                    {
+                        var tempDir = oldDir + "_tmp_" + Guid.NewGuid().ToString("N")[..4];
+                        Directory.Move(oldDir, tempDir);
+                        Directory.Move(tempDir, newDir);
+                    }
+                    else if (!Directory.Exists(newDir))
+                    {
+                        Directory.Move(oldDir, newDir);
+                    }
+                }
+                catch
+                {
+                    // エクスプローラー等でフォルダがロックされている場合は、無理にリネームせず元のフォルダIDを維持する
+                    targetFolderId = instance.Id;
+                }
+            }
         }
 
         instance.Id = targetFolderId;
@@ -119,17 +141,22 @@ public class InstanceManager
         _tomlService.SaveMe3Profile(instance, GetMe3FilePath(instance.Id));
     }
 
-    /// <summary>
-    /// 指定した起動構成をフォルダごと削除します。
-    /// </summary>
     public void DeleteInstance(string instanceId)
     {
-        var dir = GetInstanceDirectory(instanceId);
+        // 空文字やルートフォルダ自体の誤削除を絶対に防ぐ安全チェック
+        if (string.IsNullOrWhiteSpace(instanceId)) return;
+        var dir = Path.GetFullPath(GetInstanceDirectory(instanceId));
+        var root = Path.GetFullPath(_instancesRootDir);
+
+        if (dir.Equals(root, StringComparison.OrdinalIgnoreCase) || !dir.StartsWith(root, StringComparison.OrdinalIgnoreCase))
+            return;
+
         if (Directory.Exists(dir))
         {
-            Directory.Delete(dir, recursive: true);
+            try { Directory.Delete(dir, recursive: true); } catch { }
         }
     }
+
     /// <summary>
     /// インスタンス内のコピー済み Mod フォルダまたは DLL ファイルを物理削除します。
     /// </summary>

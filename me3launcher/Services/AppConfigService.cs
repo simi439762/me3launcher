@@ -8,6 +8,8 @@ public class LauncherSettings
 {
     public string? CustomMe3Path { get; set; }
     public string? Language { get; set; } // "ja" または "en"（null なら初回自動判定）
+    public string? SkippedVersion { get; set; }     // スキップしたタグ名 (例: "v1.0.1")
+    public bool DisableUpdateCheck { get; set; }    // 今後表示しないフラグ
 }
 
 public class AppConfigService

@@ -108,11 +108,8 @@ public partial class MainViewModel : ObservableObject
             RefreshInstances();
             SelectedInstance = Instances.FirstOrDefault(x => x.Instance.Id == newInstance.Id);
         }
-        else
-        {
-            _instanceManager.DeleteInstance(newInstance.Id);
-        }
     }
+
 
     [RelayCommand]
     private void EditSelectedInstance()

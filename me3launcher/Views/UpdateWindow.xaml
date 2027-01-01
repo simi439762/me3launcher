@@ -1,0 +1,51 @@
+﻿<Window x:Class="me3launcher.Views.UpdateWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:svc="clr-namespace:Me3Launcher.Services"
+        Title="{Binding [UpdateWindowTitle], Source={x:Static svc:LocalizationService.Instance}}"
+        Height="420" Width="540"
+        WindowStartupLocation="CenterOwner" Background="#1E1E1E" Foreground="White"
+        ResizeMode="NoResize">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ヘッダー -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+            <TextBlock x:Name="HeaderText" FontSize="16" FontWeight="Bold" Foreground="#4EC9B0"/>
+            <TextBlock x:Name="SubHeaderText" FontSize="12" Foreground="#CCCCCC" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <!-- リリースノート（変更内容） -->
+        <Border Grid.Row="1" Background="#252526" BorderBrush="#3F3F46" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,12">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <TextBlock x:Name="ReleaseNotesText" TextWrapping="Wrap" Foreground="#E0E0E0" FontSize="12"/>
+            </ScrollViewer>
+        </Border>
+
+        <!-- 今後表示しないチェックボックス -->
+        <CheckBox x:Name="DontShowAgainCheckBox" Grid.Row="2"
+                  Content="{Binding [CheckDontShowUpdateAgain], Source={x:Static svc:LocalizationService.Instance}}"
+                  Foreground="#CCCCCC" Margin="0,0,0,14"/>
+
+        <!-- 3つのアクションボタン -->
+        <DockPanel Grid.Row="3">
+            <Button x:Name="SkipButton" DockPanel.Dock="Left"
+                    Content="{Binding [BtnSkipVersion], Source={x:Static svc:LocalizationService.Instance}}"
+                    Click="SkipButton_Click" Padding="12,6" Background="#333337" Foreground="#CCCCCC"/>
+
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="UpdateButton"
+                        Content="{Binding [BtnUpdateRestart], Source={x:Static svc:LocalizationService.Instance}}"
+                        Click="UpdateButton_Click" Padding="14,6" Background="#2EA043" Foreground="White" FontWeight="Bold" Margin="0,0,8,0"/>
+                <Button x:Name="CloseButton"
+                        Content="{Binding [BtnUpdateClose], Source={x:Static svc:LocalizationService.Instance}}"
+                        Click="CloseButton_Click" Padding="14,6"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>

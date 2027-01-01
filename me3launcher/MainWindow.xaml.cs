@@ -49,6 +49,17 @@ public partial class MainWindow : Window
             else if (result == MessageBoxResult.No)
             {
                 PromptSelectPortableMe3();
+                var updateService = new UpdateService();
+                var updateInfo = await updateService.CheckForUpdatesAsync(_configService.Settings);
+                if (updateInfo != null)
+                {
+                    var updateWin = new me3launcher.Views.UpdateWindow(updateInfo, updateService, _configService)
+                    {
+                        Owner = this
+                    };
+                    updateWin.ShowDialog();
+                }
+
             }
         }
 

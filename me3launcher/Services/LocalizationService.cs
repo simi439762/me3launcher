@@ -96,18 +96,14 @@ public class LocalizationService : INotifyPropertyChanged
             Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
         };
 
+        // 起動するたびに最新の標準辞書（ja.json / en.json）で上書き再生成する
         var jaPath = Path.Combine(_localesDir, "ja.json");
-        if (!File.Exists(jaPath))
-        {
-            File.WriteAllText(jaPath, JsonSerializer.Serialize(GetJapaneseDefaults(), options));
-        }
+        File.WriteAllText(jaPath, JsonSerializer.Serialize(GetJapaneseDefaults(), options));
 
         var enPath = Path.Combine(_localesDir, "en.json");
-        if (!File.Exists(enPath))
-        {
-            File.WriteAllText(enPath, JsonSerializer.Serialize(GetEnglishDefaults(), options));
-        }
+        File.WriteAllText(enPath, JsonSerializer.Serialize(GetEnglishDefaults(), options));
     }
+
 
     private static Dictionary<string, string> GetJapaneseDefaults() => new()
     {
@@ -176,7 +172,20 @@ public class LocalizationService : INotifyPropertyChanged
         ["DialogSelectModFolderTitle"] = "追加する Mod フォルダを選択してください",
         ["DialogSelectSharedFolderTitle"] = "共通ライブラリに登録する Mod フォルダを選択",
         ["DialogSelectSharedDllTitle"] = "共通ライブラリに登録する DLL ファイルを選択",
-        ["DialogDllFilter"] = "DLL ファイル (*.dll)|*.dll"
+        ["DialogDllFilter"] = "DLL ファイル (*.dll)|*.dll",
+        ["UpdateWindowTitle"] = "アップデートの通知",
+        ["UpdateHeader"] = "新しいバージョン（{0}）が利用可能です！",
+        ["UpdateSubHeader"] = "現在のバージョン: v{0}  →  最新バージョン: {1}",
+        ["CheckDontShowUpdateAgain"] = "今後アップデート通知を表示しない",
+        ["BtnUpdateRestart"] = "アップデートして再起動",
+        ["BtnSkipVersion"] = "このバージョンをスキップ",
+        ["BtnUpdateClose"] = "閉じる",
+        ["StatusDownloadingUpdate"] = "アップデートをダウンロード中...",
+        ["LabelUpdateSettings"] = "アップデート設定",
+        ["CheckEnableAutoUpdate"] = "起動時にアップデートを自動確認する",
+        ["BtnCheckUpdateNow"] = "今すぐアップデートを確認",
+        ["DialogNoUpdateTitle"] = "アップデート確認",
+        ["DialogNoUpdateBody"] = "お使いのランチャーは最新バージョンです（現在のバージョン: v{0}）。",
     };
 
     private static Dictionary<string, string> GetEnglishDefaults() => new()
@@ -246,6 +255,20 @@ public class LocalizationService : INotifyPropertyChanged
         ["DialogSelectModFolderTitle"] = "Select Mod Folders to Add",
         ["DialogSelectSharedFolderTitle"] = "Select Mod Folders for Shared Library",
         ["DialogSelectSharedDllTitle"] = "Select DLL Files for Shared Library",
-        ["DialogDllFilter"] = "DLL Files (.dll)|.dll"
+        ["DialogDllFilter"] = "DLL Files (.dll)|.dll",
+        ["UpdateWindowTitle"] = "Software Update Available",
+        ["UpdateHeader"] = "A new version ({0}) is available!",
+        ["UpdateSubHeader"] = "Current version: v{0}  ->  Latest version: {1}",
+        ["CheckDontShowUpdateAgain"] = "Do not show update notifications again",
+        ["BtnUpdateRestart"] = "Update & Restart",
+        ["BtnSkipVersion"] = "Skip This Version",
+        ["BtnUpdateClose"] = "Close",
+        ["StatusDownloadingUpdate"] = "Downloading update...",
+        ["LabelUpdateSettings"] = "Update Settings",
+        ["CheckEnableAutoUpdate"] = "Automatically check for updates on startup",
+        ["BtnCheckUpdateNow"] = "Check for Updates Now",
+        ["DialogNoUpdateTitle"] = "Update Check",
+        ["DialogNoUpdateBody"] = "You are using the latest version (Current: v{0}).",
+
     };
 }
